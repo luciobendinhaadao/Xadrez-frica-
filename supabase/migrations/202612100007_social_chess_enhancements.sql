@@ -17,7 +17,7 @@ alter table public.tournaments alter column ends_at set not null;
 
 -- Protect calculated streak fields from profile edits made through the public client.
 revoke update on public.profiles from authenticated;
-grant update(username,display_name,avatar_url,bio,country_code,cover_url) on public.profiles to authenticated;
+grant update(id,username,display_name,avatar_url,bio,country_code,cover_url) on public.profiles to authenticated;
 
 create table if not exists public.live_game_reactions (
  id uuid primary key default gen_random_uuid(),
