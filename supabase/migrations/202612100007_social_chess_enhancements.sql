@@ -11,7 +11,9 @@ alter table public.posts add constraint posts_content_type_check check (content_
 alter table public.posts add constraint posts_pgn_size_check check (pgn is null or length(pgn)<=30000);
 alter table public.posts add constraint posts_diagram_fen_check check (diagram_fen is null or length(diagram_fen)<=200);
 alter table public.tournaments drop constraint if exists tournaments_time_range_check;
-alter table public.tournaments add constraint tournaments_time_range_check check (ends_at is null or starts_at is null or ends_at > starts_at);
+alter table public.tournaments add constraint tournaments_time_range_check check (ends_at > starts_at);
+alter table public.tournaments alter column starts_at set not null;
+alter table public.tournaments alter column ends_at set not null;
 
 -- Protect calculated streak fields from profile edits made through the public client.
 revoke update on public.profiles from authenticated;
