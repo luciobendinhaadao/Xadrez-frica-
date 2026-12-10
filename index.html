@@ -309,5 +309,5 @@ if(user)bindUserRealtime();
 window.hideInstallTip=()=>{$('installTip').classList.add('hidden');try{localStorage.setItem('xa-install-tip-dismissed','1')}catch{}};
 (()=>{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua),standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let dismissed=false;try{dismissed=localStorage.getItem('xa-install-tip-dismissed')==='1'}catch{}if(!standalone&&!dismissed&&(ios||/Android/i.test(ua))){$('installTipText').textContent=ios?'No Safari, toca em Partilhar ↑ e depois em Adicionar ao Ecrã Principal.':'No menu do navegador, escolhe Instalar aplicação ou Adicionar ao ecrã inicial.';$('installTip').classList.remove('hidden')}})();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/Xadrez-frica-/sw.js?v=20261210-1',{scope:'/Xadrez-frica-/'}).catch(()=>{}));
-setInterval(()=>{if(user)loadNotifications()},20000);setInterval(updateTournamentCountdowns,1000);
+setInterval(()=>{if(user)loadNotifications()},20000);setInterval(()=>{if(user&&document.getElementById('playScreen')?.classList.contains('active'))loadMyActiveGames()},30000);setInterval(updateTournamentCountdowns,1000);
 </script></body></html>
