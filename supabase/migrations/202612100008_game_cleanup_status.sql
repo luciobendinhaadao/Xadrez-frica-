@@ -12,9 +12,7 @@ set search_path = public, private
 as $$
 begin
   if new.status in ('finished','abandoned','cancelled','completed') then
-    if tg_op = 'INSERT' or old.status is distinct from new.status then
-      new.ended_at := coalesce(new.ended_at, now());
-    end if;
+    new.ended_at := coalesce(new.ended_at, old.ended_at, now());
   elsif new.status in ('waiting','in_progress') then
     new.ended_at := null;
   end if;
